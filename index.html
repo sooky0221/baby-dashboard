@@ -475,6 +475,33 @@
   .lv-split{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink3);margin-top:4px}
   .lv-split input{width:72px;text-align:center}
   .lv-split[hidden]{display:none}
+  .lv-hire{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink3);margin-top:4px}
+  .lv-hire input{width:64px;text-align:center}
+  .lv-hire[hidden]{display:none}
+  .lv-win{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;background:linear-gradient(135deg,#f2faf6,#fff);border:1px solid #cfe9dc;border-left:4px solid #3f9878;border-radius:12px;padding:9px 12px;margin:0 0 9px}
+  .lv-win b{font-size:12.5px;color:#2f7a5e;letter-spacing:-.01em}
+  .lv-win span{font-size:11px;color:#4d6b5f;line-height:1.55}
+  .lv-warn{background:#fdf1ee;border:1px solid #f5cfc4;border-left:4px solid #dd724f;border-radius:12px;padding:9px 12px;margin:0 0 9px;font-size:11px;line-height:1.6;color:#8f4525}
+  .lv-warn b{display:block;font-size:12px;margin-bottom:2px;color:#b04f34}
+  .lv-warn[hidden]{display:none}
+  .lv-warn.pay{background:#fff8ec;border-color:#f2d8b8;border-left-color:#e5a04b;color:#8a5c25}
+  .lv-warn.pay b{color:#a5701f}
+  .lv-warn.keep{background:#f2f7fd;border-color:#cfdff0;border-left-color:#5a92ba;color:#3d6b96}
+  .lv-warn.keep b{color:#356089}
+  .lv-cyc{display:grid;gap:8px;grid-template-columns:1fr}
+  @media(min-width:760px){ .lv-cyc{grid-template-columns:1fr 1fr} }
+  .lvc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow)}
+  .lvc-h{font-size:12px;font-weight:800;color:#48383a;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;letter-spacing:-.01em}
+  .lvc-h em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--ink3);background:#f7f1ec;border-radius:6px;padding:2px 6px}
+  .lvc-m{font-size:10.5px;color:var(--ink3);font-weight:700}
+  .lvc-u{font-size:11.5px;font-weight:800;color:var(--ink2)}
+  .lvc-t{font-size:11px;font-weight:800}
+  .lvc-t.ok{color:#3f9878}
+  .lvc-t.bad{color:#d9698a}
+  .lvc-t.pay{color:#b9613f}
+  .lvc-t.keep{color:#3d6b96}
+  .lvc-t.info{color:var(--ink3)}
+  .scn-bg{font-size:9px;font-weight:800;color:#fff;background:#ec7f5f;border-radius:6px;padding:2px 6px;margin-left:2px;vertical-align:1px}
   .lv-tl{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
   .tl-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:10.5px;color:var(--ink3);margin-bottom:9px}
   .tl-top b{font-size:12px;font-weight:800;color:#48383a;margin-left:3px}
@@ -985,7 +1012,7 @@
       <div>
         <div class="sec-kick">SECTION 3</div>
         <h2 class="sec-title">출산전후휴가 · 육아휴직 계산기</h2>
-        <p class="sec-desc">통상임금·태아 수·기업 규모·보유 연차를 넣으면 <b>출산전후휴가 → 육아휴직 → 연차</b>를 이어 붙인 <b>마지막 출근일·최종 복직일</b>과 <b>총 수령액</b>을 바로 계산합니다. 연차를 어디에 붙일지 세 가지 조합으로 비교해 보세요.</p>
+        <p class="sec-desc">통상임금·태아 수·기업 규모와 <b>연차 발생 주기</b>를 넣으면 <b>출산전후휴가 → 육아휴직 → 연차</b>를 이어 붙인 <b>마지막 출근일·최종 복직일</b>과 <b>총 수령액</b>을 바로 계산합니다. 연차는 <b>연 1회 발생하고 1년 뒤 소멸</b>하므로, 2027년 발생분은 출산 전에, 휴직 중 발생분은 복직 직전에 붙여 <b>버리는 연차가 없는</b> 조합을 찾아보세요.</p>
       </div>
       <div class="sec-note">입력값은 이 브라우저에 자동 저장됩니다 · 2026-12-03 기준 · 근로기준법 제74조·제60조, 고용보험법 제76조·시행령 제95조·제101조</div>
     </div>
@@ -1048,37 +1075,80 @@
           <div class="set-note" id="lvPreNote" style="margin-top:0">출산 후 45일 이상 남도록 최대 44일 · 지금은 출산 후 76일</div>
         </div>
         <div class="lv-f">
-          <label class="lv-lab" for="lvDays">보유 연차 일수</label>
-          <div class="lv-months">
-            <button type="button" id="lvDaysMinus" aria-label="연차 1일 줄이기">−</button>
-            <input class="lv-in" id="lvDays" type="number" min="0" max="30" step="1" inputmode="numeric" value="15" aria-label="보유 연차 일수">
+          <span class="lv-lab" id="lvBasisLab">연차 발생 기준</span>
+          <div class="lv-seg" id="lvBasis" role="group" aria-labelledby="lvBasisLab"><button type="button" data-basis="fiscal" aria-pressed="true">회계연도 (매년 1/1)</button><button type="button" data-basis="hire" aria-pressed="false">입사일 기준</button></div>
+          <div class="lv-hire" id="lvHireRow" hidden>
+            <span>입사일</span>
+            <input class="lv-in" id="lvHireM" type="number" min="1" max="12" step="1" inputmode="numeric" value="3" aria-label="입사 월">
+            <span class="lv-unit">월</span>
+            <input class="lv-in" id="lvHireD" type="number" min="1" max="31" step="1" inputmode="numeric" value="1" aria-label="입사 일">
             <span class="lv-unit">일</span>
-            <button type="button" id="lvDaysPlus" aria-label="연차 1일 늘리기">+</button>
           </div>
-          <div class="set-note" style="margin-top:0">연차는 평일(월~금) 기준으로 셉니다 · 출산전후휴가·육아휴직 기간도 출근으로 인정됩니다</div>
+          <div class="set-note" style="margin-top:0">회계연도면 매년 1/1, 입사일 기준이면 입사일마다 1년분이 새로 발생합니다</div>
         </div>
         <div class="lv-f">
-          <span class="lv-lab" id="lvPlaceLab">연차 배치</span>
-          <div class="lv-seg" id="lvPlace" role="group" aria-labelledby="lvPlaceLab"><button type="button" data-place="pre" aria-pressed="true">출산 전에 붙이기</button><button type="button" data-place="post" aria-pressed="false">복직 직전에 붙이기</button><button type="button" data-place="split" aria-pressed="false">나눠 쓰기</button></div>
-          <div class="lv-split" id="lvSplitRow" hidden>
-            <span>출산 전</span>
-            <input class="lv-in" id="lvSplit" type="number" min="1" max="30" step="1" inputmode="numeric" value="5" aria-label="출산 전에 쓸 연차 일수">
-            <span class="lv-unit">일 + 복직 전 나머지</span>
+          <label class="lv-lab" for="lvEnt">연 1회 발생 연차</label>
+          <div class="lv-months">
+            <button type="button" id="lvEntMinus" aria-label="연차 1일 줄이기">−</button>
+            <input class="lv-in" id="lvEnt" type="number" min="1" max="25" step="1" inputmode="numeric" value="15" aria-label="연 1회 발생 연차 일수">
+            <span class="lv-unit">일</span>
+            <button type="button" id="lvEntPlus" aria-label="연차 1일 늘리기">+</button>
           </div>
+          <div class="set-note" style="margin-top:0">연차는 연 1회 발생합니다 — 근속 가산을 포함해 넣으세요(최대 25일)</div>
+        </div>
+        <div class="lv-f">
+          <label class="lv-lab" for="lvCarry">직전 주기 이월 연차</label>
+          <div class="lv-months">
+            <button type="button" id="lvCarryMinus" aria-label="이월 연차 1일 줄이기">−</button>
+            <input class="lv-in" id="lvCarry" type="number" min="0" max="25" step="1" inputmode="numeric" value="0" aria-label="직전 주기에서 이월받은 연차 일수">
+            <span class="lv-unit">일</span>
+            <button type="button" id="lvCarryPlus" aria-label="이월 연차 1일 늘리기">+</button>
+          </div>
+          <div class="set-note" style="margin-top:0">지난 주기에서 남아 이번 주기에 쓰는 연차 (없으면 0일)</div>
+        </div>
+        <div class="lv-f">
+          <span class="lv-lab" id="lvHandleLab">미사용 연차 처리</span>
+          <div class="lv-seg" id="lvHandle" role="group" aria-labelledby="lvHandleLab"><button type="button" data-handle="expire" aria-pressed="true">미사용 시 소멸</button><button type="button" data-handle="payout" aria-pressed="false">수당 정산</button><button type="button" data-handle="carry" aria-pressed="false">다음 해 이월</button></div>
+          <div class="set-note" style="margin-top:0">발생일부터 1년이 지나면 소멸 — 회사 규정에 따라 수당 정산·이월이 됩니다</div>
+        </div>
+        <div class="lv-f">
+          <label class="lv-lab" for="lvPreUse">출산 전 연차 사용</label>
+          <div class="lv-months">
+            <button type="button" id="lvPreUseMinus" aria-label="출산 전 연차 1일 줄이기">−</button>
+            <input class="lv-in" id="lvPreUse" type="number" min="0" max="15" step="1" inputmode="numeric" value="15" aria-label="출산 전에 쓸 연차 일수">
+            <span class="lv-unit">일</span>
+            <button type="button" id="lvPreUsePlus" aria-label="출산 전 연차 1일 늘리기">+</button>
+          </div>
+          <div class="set-note" id="lvPreUseNote" style="margin-top:0">최대 15일 · 2027-01-01 발생분</div>
+        </div>
+        <div class="lv-f">
+          <label class="lv-lab" for="lvPostUse">복직 시 연차 사용</label>
+          <div class="lv-months">
+            <button type="button" id="lvPostUseMinus" aria-label="복직 시 연차 1일 줄이기">−</button>
+            <input class="lv-in" id="lvPostUse" type="number" min="0" max="15" step="1" inputmode="numeric" value="15" aria-label="복직 직전에 쓸 연차 일수">
+            <span class="lv-unit">일</span>
+            <button type="button" id="lvPostUsePlus" aria-label="복직 시 연차 1일 늘리기">+</button>
+          </div>
+          <div class="set-note" id="lvPostUseNote" style="margin-top:0">최대 15일 · 2028-01-01 발생분</div>
         </div>
       </div>
 
       <div class="lv-cap" id="lvCap" role="status" aria-live="polite"><div class="lv-cap-msg">ℹ️ 입력하신 <b>350만 원</b>은 법정 상한(<b>250·200·160만 원</b>)이 적용된 금액입니다.</div><div class="lv-cap-extra">6+6 부모육아휴직제 선택 시 3~6개월차 상한 300~450만 원 적용</div></div>
-      <div class="lv-cards" id="lvCards"><div class="lv-card main"><div class="lv-k">총 수령액</div><div class="lv-v">34,309,565<span>원</span></div><div class="lv-s">출산전후휴가 920만 · 육아휴직 2,310만 · 연차 201만</div></div><div class="lv-card"><div class="lv-k">총 휴무 기간</div><div class="lv-v">478<span>일</span></div><div class="lv-s">약 16개월 · 마지막 출근일부터 복직 전날까지</div></div><div class="lv-card"><div class="lv-k">마지막 출근일</div><div class="lv-v lv-vd">2027-01-29 (금)</div><div class="lv-s">출산 전 연차 15일 사용</div></div><div class="lv-card"><div class="lv-k">최종 복직일</div><div class="lv-v lv-vd">2028-05-22 (월)</div><div class="lv-s">육아휴직 종료 05-21</div></div></div>
+      <div class="lv-cards" id="lvCards"><div class="lv-card main"><div class="lv-k">총 수령액</div><div class="lv-v">36,319,130<span>원</span></div><div class="lv-s">출산전후휴가 920만 · 육아휴직 2,310만 · 연차 402만</div></div><div class="lv-card"><div class="lv-k">총 휴무 기간</div><div class="lv-v">499<span>일</span></div><div class="lv-s">약 17개월 · 연차 30일 포함</div></div><div class="lv-card"><div class="lv-k">마지막 출근일</div><div class="lv-v lv-vd">2027-01-29 (금)</div><div class="lv-s">출산 전 연차 15일 사용</div></div><div class="lv-card"><div class="lv-k">최종 복직일</div><div class="lv-v lv-vd">2028-06-12 (월)</div><div class="lv-s">육아휴직 종료 05-21 · 연차 15일</div></div></div>
 
-      <div class="lv-tl" id="lvTimeline"><div class="tl-top"><span class="tl-e">마지막 출근일 <b>2027-01-29 (금)</b></span><span class="tl-a">→</span><span class="tl-e">최종 복직일 <b>2028-05-22 (월)</b></span></div><div class="tl-bar" role="img" aria-label="마지막 출근일 2027-01-29 (금)부터 최종 복직일 2028-05-22 (월)까지 총 478일"><div class="tl-sg s-pre" style="flex:20 1 0"><b>연차</b><em>연차 15일</em></div><div class="tl-sg s-mat" style="flex:90 1 0"><b>출산전후휴가</b><em>90일</em></div><div class="tl-sg s-lv" style="flex:366 1 0"><b>육아휴직</b><em>12개월</em></div></div><div class="tl-leg"><div class="tl-li"><i class="s-pre"></i><span class="tl-n">출산 전 연차</span><span class="tl-d">2027-02-01~2027-02-20</span><em>연차 15일</em></div><div class="tl-li"><i class="s-mat"></i><span class="tl-n">출산전후휴가</span><span class="tl-d">2027-02-21~2027-05-21</span><em>90일</em></div><div class="tl-li"><i class="s-lv"></i><span class="tl-n">육아휴직</span><span class="tl-d">2027-05-22~2028-05-21</span><em>12개월</em></div></div><div class="tl-ft">총 <b>478일</b> 쉬는 기간 · 연차는 평일(월~금) 기준 15일</div></div>
+      <div class="lv-sub-h"><b>연차 발생 주기</b><span>연 1회 발생 · 발생일부터 1년 유효 · 출산전후휴가·육아휴직도 출근으로 인정(제60조제6항)</span></div>
+      <div class="lv-win" id="lvWin"><div class="lv-win"><b>연차 30일 사용</b><span>출산 전 15일(2027-01-01 발생분) + 복직 직전 15일(2028-01-01 발생분)</span></div></div>
+      <div class="lv-warn" id="lvWarn" hidden></div>
+      <div class="lv-cyc" id="lvCyc"><div class="lvc" data-cyc="pre"><div class="lvc-h"><b>2027-01-01</b> 발생<em>출산 전 주기</em></div><div class="lvc-m">보유 15일 · 2027-12-31까지</div><div class="lvc-u">출산 전 15일</div><div class="lvc-t ok">다 씀</div></div><div class="lvc" data-cyc="n0"><div class="lvc-h"><b>2028-01-01</b> 발생<em>휴직 중 발생</em></div><div class="lvc-m">보유 15일 · 2028-12-31까지</div><div class="lvc-u">복직 15일</div><div class="lvc-t ok">복직 시 15일</div></div></div>
+
+      <div class="lv-tl" id="lvTimeline"><div class="tl-top"><span class="tl-e">마지막 출근일 <b>2027-01-29 (금)</b></span><span class="tl-a">→</span><span class="tl-e">최종 복직일 <b>2028-06-12 (월)</b></span></div><div class="tl-bar" role="img" aria-label="마지막 출근일 2027-01-29 (금)부터 최종 복직일 2028-06-12 (월)까지 총 499일"><div class="tl-sg s-pre" style="flex:20 1 0"><b>연차</b><em>연차 15일</em></div><div class="tl-sg s-mat" style="flex:90 1 0"><b>출산전후휴가</b><em>90일</em></div><div class="tl-sg s-lv" style="flex:366 1 0"><b>육아휴직</b><em>12개월</em></div><div class="tl-sg s-post" style="flex:21 1 0"><b>연차</b><em>연차 15일</em></div></div><div class="tl-leg"><div class="tl-li"><i class="s-pre"></i><span class="tl-n">출산 전 연차</span><span class="tl-d">2027-02-01~2027-02-20</span><em>연차 15일</em></div><div class="tl-li"><i class="s-mat"></i><span class="tl-n">출산전후휴가</span><span class="tl-d">2027-02-21~2027-05-21</span><em>90일</em></div><div class="tl-li"><i class="s-lv"></i><span class="tl-n">육아휴직</span><span class="tl-d">2027-05-22~2028-05-21</span><em>12개월</em></div><div class="tl-li"><i class="s-post"></i><span class="tl-n">복직 전 연차</span><span class="tl-d">2028-05-22~2028-06-11</span><em>연차 15일</em></div></div><div class="tl-ft">총 <b>499일</b> 쉬는 기간 · 연차는 평일(월~금) 기준 30일</div></div>
       <div class="lv-birth" id="lvBirthNote"><b>출산전후휴가 90일(단태아)</b>은 <b>2027-02-21 (일) ~ 2027-05-21 (금)</b>이고, 출산일 이후 76일이 들어가 법정 기준(출산 후 45일 이상)을 채웁니다. 육아휴직은 그다음 날 <b>2027-05-22 (토)</b>부터 12개월입니다. (출산일이 예정일과 달라지면 휴가 끝나는 날도 함께 밀립니다)</div>
-      <div class="lv-brk" id="lvBreak"><div class="lvb-r" data-bk="mat"><span class="bk-k"><b>출산전후휴가</b> 단태아 90일</span><span class="bk-v">9,200,000원</span></div><div class="lvb-s" data-bk="gov"><span>· 고용보험 지원 90일</span><span>6,600,000원</span></div><div class="lvb-s" data-bk="comp"><span>· 회사 지급 차액 보전(유급 60일)</span><span>2,600,000원</span></div><div class="lvb-r" data-bk="lv"><span class="bk-k"><b>육아휴직</b> 일반 육아휴직 · 12개월</span><span class="bk-v">23,100,000원</span></div><div class="lvb-r" data-bk="annual"><span class="bk-k"><b>유급연차</b> 15일 · 출산 전</span><span class="bk-v">2,009,565원</span></div><div class="lvb-t" data-bk="all"><span>합계</span><span>34,309,565원</span></div></div>
+      <div class="lv-brk" id="lvBreak"><div class="lvb-r" data-bk="mat"><span class="bk-k"><b>출산전후휴가</b> 단태아 90일</span><span class="bk-v">9,200,000원</span></div><div class="lvb-s" data-bk="gov"><span>· 고용보험 지원 90일</span><span>6,600,000원</span></div><div class="lvb-s" data-bk="comp"><span>· 회사 지급 차액 보전(유급 60일)</span><span>2,600,000원</span></div><div class="lvb-r" data-bk="lv"><span class="bk-k"><b>육아휴직</b> 일반 육아휴직 · 12개월</span><span class="bk-v">23,100,000원</span></div><div class="lvb-r" data-bk="annual"><span class="bk-k"><b>유급연차</b> 30일 · 출산 전 15 + 복직 15</span><span class="bk-v">4,019,130원</span></div><div class="lvb-t" data-bk="all"><span>합계</span><span>36,319,130원</span></div></div>
       <div class="lvb-n">기업 규모에 따라 <b>고용보험과 회사의 분담만</b> 달라지고 총액은 같습니다 — 최초 60일(다태아 75일)은 회사가 통상임금 전액을 지급하기 때문입니다. 출산전후휴가 급여는 2026년 기준 <b>30일 220만 원</b>이 상한이고 하한은 최저임금(2026년 월 2,156,880원)입니다.</div>
 
       <div class="lv-sub-h"><b>최적 이용기간 추천</b><span>버튼을 누르면 위 계산에 바로 적용됩니다</span></div>
-      <div class="lv-scen" id="lvScen"><div class="scn on" data-scn="pre"><div class="scn-h">① 출산 전 집중 휴식형</div><p class="scn-p">가진 연차를 모두 출산 전에 붙여 막달 출근 부담을 줄입니다.</p><dl class="scn-d"><div><dt>마지막 출근</dt><dd>2027-01-29 (금)</dd></div><div><dt>최종 복직</dt><dd>2028-05-22 (월)</dd></div><div><dt>총 휴무</dt><dd>478일</dd></div></dl><button type="button" class="scn-b" data-apply="pre" aria-pressed="true">지금 적용 중</button></div><div class="scn" data-scn="post"><div class="scn-h">② 복직 적응·연차 활용형</div><p class="scn-p">연차를 육아휴직 뒤에 붙여 실제 복직일을 늦춥니다. 아기와의 시간이 길어져요.</p><dl class="scn-d"><div><dt>마지막 출근</dt><dd>2027-02-19 (금)</dd></div><div><dt>최종 복직</dt><dd>2028-06-12 (월)</dd></div><div><dt>총 휴무</dt><dd>478일</dd></div></dl><button type="button" class="scn-b" data-apply="post" aria-pressed="false">이 조합 적용</button></div><div class="scn" data-scn="split"><div class="scn-h">③ 균형 분산형</div><p class="scn-p">출산 전 5일(연차가 5일 미만이면 전부)만 쓰고 나머지는 복직 직전에 붙입니다.</p><dl class="scn-d"><div><dt>마지막 출근</dt><dd>2027-02-12 (금)</dd></div><div><dt>최종 복직</dt><dd>2028-06-05 (월)</dd></div><div><dt>총 휴무</dt><dd>478일</dd></div></dl><button type="button" class="scn-b" data-apply="split" aria-pressed="false">이 조합 적용</button></div></div>
-      <div class="lv-note">세 조합 모두 총 수령액은 같습니다 — 연차는 쓴 날만큼 통상임금 일급으로 계산되기 때문입니다. 달라지는 건 ‘언제 쉬는지’예요.</div>
+      <div class="lv-scen" id="lvScen"><div class="scn on" data-scn="max"><div class="scn-h">① 소멸 없는 최대 휴식형<span class="scn-bg">추천</span></div><p class="scn-p">출산 전 주기 연차는 출산 전에, 휴직 중 발생한 연차는 복직 직전에 모두 붙입니다. 버리는 연차 0일로 총 휴무가 가장 깁니다.</p><dl class="scn-d"><div><dt>사용 연차</dt><dd>30일 (출산 전 15 + 복직 15)</dd></div><div><dt>소멸 예정</dt><dd>0일</dd></div><div><dt>마지막 출근</dt><dd>2027-01-29 (금)</dd></div><div><dt>최종 복직</dt><dd>2028-06-12 (월)</dd></div><div><dt>총 휴무</dt><dd>499일</dd></div></dl><button type="button" class="scn-b" data-apply="max" aria-pressed="true">지금 적용 중</button></div><div class="scn" data-scn="pre"><div class="scn-h">② 출산 전 집중 휴식형</div><p class="scn-p">출산 전 주기 연차를 모두 출산 전에 붙여 막달 출근일을 가장 앞당깁니다. 복직 시 연차는 붙이지 않습니다.</p><dl class="scn-d"><div><dt>사용 연차</dt><dd>15일 (출산 전 15)</dd></div><div><dt>소멸 예정</dt><dd>0일</dd></div><div><dt>마지막 출근</dt><dd>2027-01-29 (금)</dd></div><div><dt>최종 복직</dt><dd>2028-05-22 (월)</dd></div><div><dt>총 휴무</dt><dd>478일</dd></div><div><dt>복직 후 사용</dt><dd>15일</dd></div></dl><button type="button" class="scn-b" data-apply="pre" aria-pressed="false">이 조합 적용</button></div><div class="scn" data-scn="post"><div class="scn-h">③ 복직 후 적응형</div><p class="scn-p">출산 전 연차를 쓰지 않아 소멸 위험이 있습니다. 복직 연차는 복직 후에 나눠 씁니다. 수당 정산·이월 규정이 있을 때 유리합니다.</p><dl class="scn-d"><div><dt>사용 연차</dt><dd>0일</dd></div><div><dt>소멸 예정</dt><dd>15일</dd></div><div><dt>마지막 출근</dt><dd>2027-02-19 (금)</dd></div><div><dt>최종 복직</dt><dd>2028-05-22 (월)</dd></div><div><dt>총 휴무</dt><dd>457일</dd></div><div><dt>복직 후 사용</dt><dd>15일</dd></div></dl><button type="button" class="scn-b" data-apply="post" aria-pressed="false">이 조합 적용</button></div></div>
+      <div class="lv-note">연차는 쓴 날만큼 통상임금 일급으로 계산합니다 — 남겨 두고 못 쓰면 소멸하므로, 버리는 연차가 없는 조합이 총액도 가장 큽니다. 수당 정산은 미사용분을 현금으로 바꾸는 선택입니다.</div>
 
       <div class="lv-table">
         <div class="ltr h"><div>개월차</div><div>적용 구간</div><div>지급률</div><div>월 상한</div><div>월 수령액</div><div>누적액</div></div>
@@ -1089,20 +1159,21 @@
         <button class="lv-reset" id="lvReset" type="button">계산기 입력 초기화</button>
         <span class="lv-msg" id="lvMsg"></span>
       </div>
-      <ul class="note" id="lvNotes" style="margin:14px 0 0;padding-left:16px"><li>부모가 각각 3개월 이상 육아휴직을 쓰면 한 명당 최대 1년 6개월까지 급여를 받을 수 있습니다(한부모·중증장애아동 부모도 1년 6개월).</li><li>2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.</li><li>육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).</li><li>지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.</li><li>실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요.</li></ul>
+      <ul class="note" id="lvNotes" style="margin:14px 0 0;padding-left:16px"><li>부모가 각각 3개월 이상 육아휴직을 쓰면 한 명당 최대 1년 6개월까지 급여를 받을 수 있습니다(한부모·중증장애아동 부모도 1년 6개월).</li><li>2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.</li><li>육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).</li><li>지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.</li><li>연차는 발생일부터 1년 안에 쓰지 않으면 소멸합니다(근로기준법 제60조제7항). 회계연도 기준이면 그해 12/31에, 입사일 기준이면 다음 발생일 전날에 소멸합니다.</li><li>실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요.</li></ul>
 
       <div class="lv-tips">
         <b>연차 소멸 방지 체크</b>
         <ul>
-          <li>출산전후휴가·육아휴직 기간은 <b>근로기준법 제60조제6항</b>에 따라 출근한 것으로 봅니다 — 이 기간 때문에 연차 발생이 줄지 않아요.</li>
-          <li>연차는 회사 회계연도 기준이면 연말에 소멸할 수 있습니다. 출산 전에 쓸 수 있는 연차는 미리 쓰고, 남은 연차의 이월·보상 규정은 취업규칙으로 확인하세요.</li>
-          <li>복직 직전 연차는 회사와 미리 협의해 두면 실제 복직 출근일이 그만큼 늦춰집니다.</li>
+          <li>출산전후휴가·육아휴직 기간은 <b>근로기준법 제60조제6항</b>에 따라 출근한 것으로 봅니다 — 휴직 때문에 연차 발생이 줄지 않고, <b>휴직 중에도 1년마다 새 연차가 발생</b>합니다.</li>
+          <li>연차는 <b>발생일부터 1년</b> 안에 써야 합니다(제60조제7항). 회계연도 기준이면 <b>12/31</b>, 입사일 기준이면 <b>다음 발생일 전날</b>에 사라지므로, 출산 전에 못 쓴 연차는 수당 정산·이월 규정이 없으면 그대로 소멸합니다.</li>
+          <li>휴직 중 발생한 연차는 <b>복직 직전에 붙여 실제 복직일을 늦추는</b> 방식이 가장 흔합니다. 회사와 미리 협의해 두세요.</li>
+          <li>미사용 연차수당은 사용자가 연차를 쓰지 못하게 한 경우에 지급됩니다 — 회사 취업규칙의 정산 시점을 확인하세요.</li>
         </ul>
       </div>
     </div>
 
     <div class="disc">
-      <b>근거</b> · 근로기준법 제74조(출산전후휴가 90일·다태아 120일, 출산 후 45일·60일 이상, 최초 60일 유급) · 제60조제6항(출산전후휴가·육아휴직 기간 출근 간주) · 고용보험법 제76조·시행령 제101조와 2026년 상한액 고시(고용노동부고시 제2026-78호, 2026. 11. 27. 시행 — 30일 220만 원, 90일 660만 원, 다태아 120일 880만 원, 하한 최저임금) · 고용보험법 시행령 제95조(육아휴직 급여)·제95조의3(부모함께·한부모 특례) [시행 2026. 9. 18.] · 소득세법 제12조제3호마목(비과세). 2025-01-01 이후 시작한 육아휴직은 사후지급금이 폐지되어 매월 전액 지급됩니다. 출산전후휴가 급여는 통상임금 기준이고, 연차 환산은 통상시급(월 통상임금 ÷ 209시간) × 8시간으로 계산했습니다. <b>2027년 상한액은 아직 고시되지 않아 2026년 금액으로 계산</b>했으니, 실제 수령액은 휴가·휴직 시작 무렵 고용센터에서 다시 확인하세요. 계산 결과는 참고용이며 실제 지급액은 고용센터 심사로 정해집니다 — <a href="https://www.work24.go.kr/cm/c/f/11000/selecSimulate12.do?systId=SI00000402" target="_blank" rel="noopener noreferrer">고용24 모의계산</a>.
+      <b>근거</b> · 근로기준법 제74조(출산전후휴가 90일·다태아 120일, 출산 후 45일·60일 이상, 최초 60일 유급) · 제60조제6항(출산전후휴가·육아휴직 기간 출근 간주) · 고용보험법 제76조·시행령 제101조와 2026년 상한액 고시(고용노동부고시 제2026-78호, 2026. 11. 27. 시행 — 30일 220만 원, 90일 660만 원, 다태아 120일 880만 원, 하한 최저임금) · 고용보험법 시행령 제95조(육아휴직 급여)·제95조의3(부모함께·한부모 특례) [시행 2026. 9. 18.] · 소득세법 제12조제3호마목(비과세). 2025-01-01 이후 시작한 육아휴직은 사후지급금이 폐지되어 매월 전액 지급됩니다. 출산전후휴가 급여는 통상임금 기준이고, 연차 환산은 통상시급(월 통상임금 ÷ 209시간) × 8시간으로 계산했습니다. 연차는 근로기준법 제60조(1년 80% 이상 출근 시 15일, 2년마다 1일 가산해 최대 25일)에 따라 <b>연 1회 발생</b>하고 제60조제7항에 따라 1년간 쓰지 않으면 소멸합니다 — 회계연도 기준(매년 1/1)과 입사일 기준을 모두 계산하고, 휴직 중 발생한 연차는 제60조제6항에 따라 복직 시점에 쓸 수 있는 것으로 보았습니다. <b>2027년 상한액은 아직 고시되지 않아 2026년 금액으로 계산</b>했으니, 실제 수령액은 휴가·휴직 시작 무렵 고용센터에서 다시 확인하세요. 계산 결과는 참고용이며 실제 지급액은 고용센터 심사로 정해집니다 — <a href="https://www.work24.go.kr/cm/c/f/11000/selecSimulate12.do?systId=SI00000402" target="_blank" rel="noopener noreferrer">고용24 모의계산</a>.
     </div>
   </section>
 
@@ -2222,25 +2293,28 @@
 
   /* 육아휴직·출산전후휴가 계산기 기본값·법령 상수
      (근로기준법 제74조·제60조, 고용보험법 제76조·시행령 제95조·제101조, 2026년 상한액 고시) */
-  var LEAVE_DEFAULT = {"pay": 3500000, "type": "normal", "months": 12, "fetus": "single", "corp": "small", "pre": 14, "days": 15, "place": "pre", "split": 5};
+  var LEAVE_DEFAULT = {"pay": 3500000, "type": "normal", "months": 12, "fetus": "single", "corp": "small", "pre": 14, "basis": "fiscal", "hirem": 3, "hired": 1, "ent": 15, "carry": 0, "handle": "expire", "preuse": 15, "postuse": 15};
   var LV_TYPES = [["normal", "일반 육아휴직"], ["both", "6+6 부모육아휴직제"], ["single", "한부모 근로자"]];
   var LV_TYPE_NAME = {};
   LV_TYPES.forEach(function(x){ LV_TYPE_NAME[x[0]] = x[1]; });
-  var LV_NOTE = {"normal": ["부모가 각각 3개월 이상 육아휴직을 쓰면 한 명당 최대 1년 6개월까지 급여를 받을 수 있습니다(한부모·중증장애아동 부모도 1년 6개월).", "2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.", "육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).", "지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.", "실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요."], "both": ["6+6은 부모 모두 자녀 생후 18개월 안에 육아휴직을 시작해야 하고, 부모가 함께 쓴 기간만큼만 상한이 올라갑니다. 위 금액은 배우자도 같은 기간 이상 썼다고 가정한 값입니다.", "2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.", "육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).", "지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.", "실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요."], "single": ["한부모 특례는 「한부모가족지원법」 제4조제1호의 모·부만 해당합니다. 첫 3개월 상한 300만원, 이후는 일반과 같습니다.", "2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.", "육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).", "지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.", "실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요."]};
+  var LV_NOTE = {"normal": ["부모가 각각 3개월 이상 육아휴직을 쓰면 한 명당 최대 1년 6개월까지 급여를 받을 수 있습니다(한부모·중증장애아동 부모도 1년 6개월).", "2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.", "육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).", "지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.", "연차는 발생일부터 1년 안에 쓰지 않으면 소멸합니다(근로기준법 제60조제7항). 회계연도 기준이면 그해 12/31에, 입사일 기준이면 다음 발생일 전날에 소멸합니다.", "실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요."], "both": ["6+6은 부모 모두 자녀 생후 18개월 안에 육아휴직을 시작해야 하고, 부모가 함께 쓴 기간만큼만 상한이 올라갑니다. 위 금액은 배우자도 같은 기간 이상 썼다고 가정한 값입니다.", "2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.", "육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).", "지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.", "연차는 발생일부터 1년 안에 쓰지 않으면 소멸합니다(근로기준법 제60조제7항). 회계연도 기준이면 그해 12/31에, 입사일 기준이면 다음 발생일 전날에 소멸합니다.", "실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요."], "single": ["한부모 특례는 「한부모가족지원법」 제4조제1호의 모·부만 해당합니다. 첫 3개월 상한 300만원, 이후는 일반과 같습니다.", "2025-01-01 이후 시작한 육아휴직은 사후지급금(급여의 25%를 복직 후에 주는 제도)이 폐지되어 매월 전액 지급됩니다.", "육아휴직급여는 비과세입니다(소득세법 제12조제3호마목).", "지급률·상한·하한은 2026년 12월 현행 법령과 고시를 따릅니다. 2027년 상한 인상은 아직 확정된 바 없어 현행 기준으로 계산했습니다.", "연차는 발생일부터 1년 안에 쓰지 않으면 소멸합니다(근로기준법 제60조제7항). 회계연도 기준이면 그해 12/31에, 입사일 기준이면 다음 발생일 전날에 소멸합니다.", "실제 수령액은 휴직 시작일의 통상임금과 피보험단위기간 180일 충족 여부, 신청 시점에 따라 달라질 수 있습니다 — 고용24 모의계산으로 다시 확인해 보세요."]};
   var LV_FETUS = [["single", "단태아 90일"], ["multi", "다태아 120일"]];
   var LV_CORPS = [["small", "우선지원대상기업"], ["large", "대규모기업"]];
-  var LV_PLACES = [["pre", "출산 전에 붙이기"], ["post", "복직 직전에 붙이기"], ["split", "나눠 쓰기"]];
-  var LV_SCEN_LIST = [["pre", "① 출산 전 집중 휴식형", "가진 연차를 모두 출산 전에 붙여 막달 출근 부담을 줄입니다."], ["post", "② 복직 적응·연차 활용형", "연차를 육아휴직 뒤에 붙여 실제 복직일을 늦춥니다. 아기와의 시간이 길어져요."], ["split", "③ 균형 분산형", "출산 전 5일(연차가 5일 미만이면 전부)만 쓰고 나머지는 복직 직전에 붙입니다."]];
-  var LV_CAP = {"mat": 2200000, "minwage": 2156880, "days": {"single": 90, "multi": 120}, "postmin": {"single": 45, "multi": 60}, "premax": {"single": 44, "multi": 59}, "full": {"single": 60, "multi": 75}, "annualmax": 30};
+  var LV_BASIS_LIST = [["fiscal", "회계연도 (매년 1/1)"], ["hire", "입사일 기준"]];
+  var LV_HANDLES = [["expire", "미사용 시 소멸"], ["payout", "수당 정산"], ["carry", "다음 해 이월"]];
+  var LV_SCEN_DEF = {"max": ["① 소멸 없는 최대 휴식형", "출산 전 주기 연차는 출산 전에, 휴직 중 발생한 연차는 복직 직전에 모두 붙입니다. 버리는 연차 0일로 총 휴무가 가장 깁니다."], "pre": ["② 출산 전 집중 휴식형", "출산 전 주기 연차를 모두 출산 전에 붙여 막달 출근일을 가장 앞당깁니다. 복직 시 연차는 붙이지 않습니다."], "post": ["③ 복직 후 적응형", "출산 전 연차를 쓰지 않아 소멸 위험이 있습니다. 복직 연차는 복직 후에 나눠 씁니다. 수당 정산·이월 규정이 있을 때 유리합니다."], "post_payout": ["③ 수당 보존형", "출산 전 연차를 수당으로 정산받고, 복직 연차는 복직 후에 나눠 씁니다. 쉬는 날은 가장 적지만 연차를 잃지 않습니다."], "post_carry": ["③ 이월 · 복직 적응형", "출산 전 연차를 다음 주기로 넘기고, 복직 연차는 복직 후에 나눠 씁니다. 연차를 잃지 않으면서 복직일을 늦추지 않습니다."]};
+  var LV_SCEN_KINDS = ["max", "pre", "post"];
+  var LV_CAP = {"mat": 2200000, "minwage": 2156880, "days": {"single": 90, "multi": 120}, "postmin": {"single": 45, "multi": 60}, "premax": {"single": 44, "multi": 59}, "full": {"single": 60, "multi": 75}, "entmax": 25, "carrymax": 25, "usemax": 60};
   var LV_FETUS_NAME = {single:"단태아", multi:"다태아"};
   var LV_BOTH_CAPS = [2500000, 2500000, 3000000, 3500000, 4000000, 4500000];
   var LV_FLOOR = 700000;
   var LV_MAX = 18;
-  var LV_SPLIT_DEFAULT = 5;
   var lv = {
     pay: LEAVE_DEFAULT.pay, type: LEAVE_DEFAULT.type, months: LEAVE_DEFAULT.months,
     fetus: LEAVE_DEFAULT.fetus, corp: LEAVE_DEFAULT.corp, pre: LEAVE_DEFAULT.pre,
-    days: LEAVE_DEFAULT.days, place: LEAVE_DEFAULT.place, split: LEAVE_DEFAULT.split
+    basis: LEAVE_DEFAULT.basis, hirem: LEAVE_DEFAULT.hirem, hired: LEAVE_DEFAULT.hired,
+    ent: LEAVE_DEFAULT.ent, carry: LEAVE_DEFAULT.carry, handle: LEAVE_DEFAULT.handle,
+    preuse: LEAVE_DEFAULT.preuse, postuse: LEAVE_DEFAULT.postuse
   };
 
   /* ---------- state ---------- */
@@ -2276,9 +2350,21 @@
             if(L.fetus === "single" || L.fetus === "multi") lv.fetus = L.fetus;
             if(L.corp === "small" || L.corp === "large") lv.corp = L.corp;
             if(typeof L.pre === "number") lv.pre = Math.max(0, Math.min(LV_CAP.premax[lv.fetus], Math.round(L.pre)));
-            if(typeof L.days === "number") lv.days = Math.max(0, Math.min(LV_CAP.annualmax, Math.round(L.days)));
-            if(L.place === "pre" || L.place === "post" || L.place === "split") lv.place = L.place;
-            if(typeof L.split === "number") lv.split = Math.max(0, Math.min(LV_CAP.annualmax, Math.round(L.split)));
+            if(L.basis === "fiscal" || L.basis === "hire") lv.basis = L.basis;
+            if(typeof L.hirem === "number") lv.hirem = Math.max(1, Math.min(12, Math.round(L.hirem)));
+            if(typeof L.hired === "number") lv.hired = Math.max(1, Math.min(31, Math.round(L.hired)));
+            if(typeof L.ent === "number") lv.ent = Math.max(1, Math.min(LV_CAP.entmax, Math.round(L.ent)));
+            if(typeof L.carry === "number") lv.carry = Math.max(0, Math.min(LV_CAP.carrymax, Math.round(L.carry)));
+            if(L.handle === "expire" || L.handle === "payout" || L.handle === "carry") lv.handle = L.handle;
+            if(typeof L.preuse === "number") lv.preuse = Math.max(0, Math.min(LV_CAP.usemax, Math.round(L.preuse)));
+            if(typeof L.postuse === "number") lv.postuse = Math.max(0, Math.min(LV_CAP.usemax, Math.round(L.postuse)));
+            /* 예전 저장값(lv.days·lv.place)만 있으면 같은 일수를 출산 전/복직으로 옮긴다 */
+            if(typeof L.preuse !== "number" && typeof L.days === "number"){
+              var oldDays = Math.max(0, Math.min(LV_CAP.usemax, Math.round(L.days)));
+              if(L.place === "pre"){ lv.preuse = oldDays; lv.postuse = 0; }
+              else if(L.place === "post"){ lv.preuse = 0; lv.postuse = oldDays; }
+              else { lv.preuse = Math.min(oldDays, 5); lv.postuse = Math.max(0, oldDays - 5); }
+            }
             /* 예전 저장값(lv.start = 육아휴직 시작일)만 있으면 출산 전 일수로 옮긴다 */
             if(typeof L.pre !== "number" && validEdd(L.start)) lvMovedStart = L.start;
           }
@@ -2396,6 +2482,39 @@
     return arr;
   }
 
+  /* ---------- 연차 발생 주기 (근로기준법 제60조 — 연 1회 발생, 발생일부터 1년 유효) ---------- */
+  function lvIso(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function lvAccrDate(y, m, d){
+    var last = new Date(y, m, 0).getDate();
+    return new Date(y, m - 1, Math.min(d, last));
+  }
+  /* day가 속한 주기의 발생일(가장 최근 발생일) */
+  function lvAccrBefore(day, basis, hm, hd){
+    if(basis === "fiscal") return new Date(day.getFullYear(), 0, 1);
+    var c = lvAccrDate(day.getFullYear(), hm, hd);
+    if(c.getTime() > day.getTime()) c = lvAccrDate(day.getFullYear() - 1, hm, hd);
+    return c;
+  }
+  function lvAccrNext(day, basis, hm, hd){
+    if(basis === "fiscal") return new Date(day.getFullYear() + 1, 0, 1);
+    return lvAccrDate(day.getFullYear() + 1, hm, hd);
+  }
+  /* 복직일까지 도래하는 발생일(휴직 중 새로 생기는 연차) */
+  function lvAccrList(pre, baseReturn, basis, hm, hd){
+    var out = [], d = lvAccrNext(pre, basis, hm, hd);
+    while(d.getTime() <= baseReturn.getTime() && out.length < 6){
+      out.push(d);
+      d = lvAccrNext(d, basis, hm, hd);
+    }
+    return out;
+  }
+  /* 연차 발생 입력만으로 정해지는 출산 전 주기 보유량(ent + carry) */
+  function lvPrePool(v){
+    var ent = Math.max(1, Math.min(LV_CAP.entmax, Math.round(v.ent)));
+    var car = Math.max(0, Math.min(LV_CAP.carrymax, Math.round(v.carry)));
+    return ent + car;
+  }
+
   /* 출산전후휴가 + 육아휴직 + 연차를 이어 붙인 전체 계획 — build.py lv_plan()과 같은 값 */
   function lvPlan(v){
     var fetus = v.fetus, total = LV_CAP.days[fetus];
@@ -2407,9 +2526,50 @@
     var lvEnd = new Date(lvAddMonths(lvStart, months).getTime() - DAY);
     var baseReturn = lvAddMonths(lvStart, months);
 
-    var days = Math.max(0, Math.min(LV_CAP.annualmax, Math.round(v.days)));
-    var preN = v.place === "pre" ? days : (v.place === "split" ? Math.min(days, Math.max(0, Math.round(v.split))) : 0);
-    var postN = days - preN;
+    var basis = v.basis === "hire" ? "hire" : "fiscal";
+    var hm = Math.max(1, Math.min(12, Math.round(v.hirem)));
+    var hd = Math.max(1, Math.min(31, Math.round(v.hired)));
+    var ent = Math.max(1, Math.min(LV_CAP.entmax, Math.round(v.ent)));
+    var carry = Math.max(0, Math.min(LV_CAP.carrymax, Math.round(v.carry)));
+    var handle = (v.handle === "payout" || v.handle === "carry") ? v.handle : "expire";
+
+    var preCycle = lvAccrBefore(new Date(matStart.getTime() - DAY), basis, hm, hd);
+    var nextAcc = lvAccrNext(preCycle, basis, hm, hd);
+    var accs = lvAccrList(preCycle, baseReturn, basis, hm, hd);
+    var sameCycle = baseReturn.getTime() < nextAcc.getTime();
+    var prePool = ent + carry;
+
+    var preN = Math.max(0, Math.min(prePool, Math.round(v.preuse)));
+    var newDays, carriedPool, retPool;
+    if(sameCycle){
+      newDays = 0; carriedPool = 0; retPool = Math.max(0, prePool - preN);
+    }else{
+      newDays = ent * accs.length;
+      carriedPool = handle === "carry" ? Math.max(0, prePool - preN) : 0;
+      retPool = newDays + carriedPool;
+    }
+    var postN = Math.max(0, Math.min(retPool, Math.round(v.postuse)));
+
+    var leftPre = Math.max(0, prePool - preN);
+    var expireDays = 0, payDays = 0, moveDays = 0, afterRet = 0;
+    if(sameCycle){
+      afterRet = Math.max(0, prePool - preN - postN);
+    }else if(handle === "expire"){
+      expireDays = leftPre;
+    }else if(handle === "payout"){
+      payDays = leftPre;
+    }else{
+      moveDays = leftPre;
+    }
+
+    var remain = postN, carryTake = 0, takes = [];
+    if(!sameCycle){
+      if(carriedPool > 0){ carryTake = Math.min(carriedPool, remain); remain -= carryTake; }
+      for(var i = 0; i < accs.length; i++){
+        var k = Math.min(ent, remain); takes.push(k); remain -= k;
+      }
+    }
+    var usedDays = preN + postN;
 
     var firstLeave = null, preSpan = 0, postSpan = 0, lastWork, ret;
     if(preN > 0){
@@ -2443,18 +2603,25 @@
     var matTotal = govPay + compPay;
     var lvc = lvCalc(v.pay, v.type, months, lvStart);
     var annualDay = Math.round(v.pay * 8 / 209);
-    var annualPay = annualDay * days;
+    var annualPay = annualDay * usedDays;
+    var annualAllow = annualDay * payDays;
 
     return {
       pay: v.pay, type: v.type, months: months, fetus: fetus, corp: v.corp, pre: pre,
-      days: days, place: v.place, split: v.split,
+      basis: basis, hirem: hm, hired: hd, ent: ent, carry: carry, handle: handle,
+      preCycle: preCycle, nextAcc: nextAcc, accs: accs, sameCycle: sameCycle,
+      prePool: prePool, retPool: retPool, newDays: newDays, carriedPool: carriedPool,
+      preN: preN, postN: postN, usedDays: usedDays,
+      expireDays: expireDays, payDays: payDays, moveDays: moveDays,
+      afterRet: afterRet, carryTake: carryTake, takes: takes, leftPre: leftPre,
       matDays: total, matStart: matStart, matEnd: matEnd,
       lvStart: lvStart, lvEnd: lvEnd, baseReturn: baseReturn,
-      preN: preN, postN: postN, preSpan: preSpan, postSpan: postSpan,
+      preSpan: preSpan, postSpan: postSpan,
       firstLeave: firstLeave, lastWork: lastWork, ret: ret, totalOff: totalOff,
       govDays: govDays, govPay: govPay, compPay: compPay, matTotal: matTotal,
       lvTotal: lvc.total, lvRows: lvc.rows, annualDay: annualDay,
-      annualPay: annualPay, grand: matTotal + lvc.total + annualPay
+      annualPay: annualPay, annualAllow: annualAllow,
+      grand: matTotal + lvc.total + annualPay + annualAllow
     };
   }
   /* 출산 전 휴가 일수 아래 안내 — build.py lv_pre_note()와 같은 문구 */
@@ -2464,18 +2631,124 @@
     return "출산 후 " + LV_CAP.postmin[fetus] + "일 이상 남도록 최대 " + LV_CAP.premax[fetus] +
       "일 · 지금은 출산 후 " + (total - pre) + "일";
   }
-
+  /* 연차 사용 칸 아래 안내 — build.py lv_use_note()와 같은 문구 */
+  function lvUseNote(p, which){
+    if(which === "pre"){
+      return "최대 " + p.prePool + "일 · " + lvIso(p.preCycle) + " 발생분";
+    }
+    var src;
+    if(p.sameCycle) src = "같은 주기";
+    else if(!p.accs.length) src = "없음";
+    else if(p.accs.length === 1) src = lvIso(p.accs[0]) + " 발생분";
+    else src = "휴직 중 " + p.accs.length + "회 발생분";
+    return "최대 " + p.retPool + "일 · " + src;
+  }
+  function lvWinHtml(p){
+    var head, body;
+    if(p.usedDays === 0){
+      head = "연차 0일 사용";
+      body = "출산 전·복직 시 연차를 붙이지 않습니다";
+    }else{
+      head = "연차 " + p.usedDays + "일 사용";
+      var parts = [];
+      if(p.preN) parts.push("출산 전 " + p.preN + "일(" + lvIso(p.preCycle) + " 발생분)");
+      if(p.postN){
+        var src;
+        if(p.sameCycle) src = lvIso(p.preCycle) + " 발생분";
+        else if(p.accs.length === 1) src = lvIso(p.accs[0]) + " 발생분";
+        else src = "휴직 중 " + p.accs.length + "회 발생분";
+        parts.push("복직 직전 " + p.postN + "일(" + src + ")");
+      }
+      body = parts.join(" + ");
+      if(p.sameCycle && p.usedDays < p.prePool){
+        body += " · 같은 주기라 합쳐서 최대 " + p.prePool + "일";
+      }
+    }
+    return '<div class="lv-win"><b>' + escH(head) + '</b><span>' + escH(body) + '</span></div>';
+  }
+  function lvWarnHtml(p){
+    if(p.expireDays > 0){
+      return '<b>⚠️ 출산 전에 쓰지 않으면 ' + p.expireDays + '일이 소멸합니다</b>' +
+        '<span>' + lvIso(p.preCycle) + ' 발생 ' + p.prePool + '일은 ' +
+        lvIso(new Date(p.nextAcc.getTime() - DAY)) + '까지만 유효한데 복직 예정일이 ' +
+        lvIso(p.baseReturn) + '이라, 휴직 중에 사라집니다. ' +
+        '① 소멸 없는 최대 휴식형을 누르면 이 ' + p.expireDays + '일을 살립니다.</span>';
+    }
+    if(p.payDays > 0){
+      return '<b>💰 쓰지 않는 ' + p.payDays + '일은 수당 ' + won(p.annualAllow) + '원으로 정산됩니다</b>' +
+        '<span>' + lvIso(p.preCycle) + ' 발생분 ' + p.payDays + '일 × 1일 통상임금 ' +
+        won(p.annualDay) + '원. 연차수당은 사용자가 연차를 못 쓰게 한 경우에 지급되므로, ' +
+        '회사 취업규칙의 정산 시점을 확인하세요.</span>';
+    }
+    if(p.moveDays > 0){
+      return '<b>🔁 쓰지 않는 ' + p.moveDays + '일은 다음 주기로 이월됩니다</b>' +
+        '<span>' + lvIso(p.preCycle) + ' 발생분 중 쓰지 않은 ' + p.moveDays + '일입니다. ' +
+        '이월 한도(보통 1년)와 사용 기한은 회사 취업규칙을 따릅니다.</span>';
+    }
+    return "";
+  }
+  function lvWarnClass(p){
+    if(p.expireDays > 0) return "";
+    if(p.payDays > 0) return " pay";
+    if(p.moveDays > 0) return " keep";
+    return "";
+  }
+  /* 연차 발생 주기별 보유·사용·처리 — build.py lv_cyc_rows()와 같은 값 */
+  function lvCycRows(p){
+    var rows = [], note, cls;
+    if(p.sameCycle){
+      if(p.afterRet){ note = "복직 후 " + p.afterRet + "일"; cls = "info"; }
+      else { note = "다 씀"; cls = "ok"; }
+    }else if(p.expireDays){ note = "소멸 " + p.expireDays + "일"; cls = "bad"; }
+    else if(p.payDays){ note = "수당 " + p.payDays + "일"; cls = "pay"; }
+    else if(p.moveDays){ note = "이월 " + p.moveDays + "일"; cls = "keep"; }
+    else { note = "다 씀"; cls = "ok"; }
+    var use;
+    if(p.preN && p.carryTake) use = "출산 전 " + p.preN + " · 복직 " + p.carryTake;
+    else if(p.preN) use = "출산 전 " + p.preN + "일";
+    else if(p.carryTake) use = "복직 " + p.carryTake + "일";
+    else use = "0일";
+    rows.push({
+      key: "pre", date: lvIso(p.preCycle), tag: "출산 전 주기",
+      vto: lvIso(new Date(p.nextAcc.getTime() - DAY)), hold: p.prePool,
+      use: use, note: note, cls: cls
+    });
+    for(var i = 0; i < p.accs.length; i++){
+      var k = i < p.takes.length ? p.takes[i] : 0;
+      if(k){ note = "복직 시 " + k + "일"; cls = "ok"; }
+      else { note = "복직 후 사용 가능"; cls = "info"; }
+      rows.push({
+        key: "n" + i, date: lvIso(p.accs[i]), tag: "휴직 중 발생",
+        vto: lvIso(new Date(lvAccrNext(p.accs[i], p.basis, p.hirem, p.hired).getTime() - DAY)),
+        hold: p.ent, use: k ? ("복직 " + k + "일") : "0일",
+        note: note, cls: cls
+      });
+    }
+    return rows;
+  }
+  function lvCycHtml(p){
+    return lvCycRows(p).map(function(r){
+      return '<div class="lvc" data-cyc="' + r.key + '">' +
+        '<div class="lvc-h"><b>' + r.date + '</b> 발생<em>' + escH(r.tag) + '</em></div>' +
+        '<div class="lvc-m">보유 ' + r.hold + '일 · ' + r.vto + '까지</div>' +
+        '<div class="lvc-u">' + escH(r.use) + '</div>' +
+        '<div class="lvc-t ' + r.cls + '">' + escH(r.note) + '</div>' +
+      '</div>';
+    }).join("");
+  }
   function lvCardsHtml(p){
     var subLast = p.preN ? ("출산 전 연차 " + p.preN + "일 사용") : "출산 전 연차 없음";
     var subRet = "육아휴직 종료 " + lvMd(p.lvEnd);
     if(p.postN) subRet += " · 연차 " + p.postN + "일";
+    var paySub = "출산전후휴가 " + lvManShort(p.matTotal) + " · 육아휴직 " + lvManShort(p.lvTotal) +
+      " · 연차 " + lvManShort(p.annualPay);
+    if(p.annualAllow) paySub += " · 수당 " + lvManShort(p.annualAllow);
     return '<div class="lv-card main"><div class="lv-k">총 수령액</div>' +
         '<div class="lv-v">' + won(p.grand) + '<span>원</span></div>' +
-        '<div class="lv-s">출산전후휴가 ' + lvManShort(p.matTotal) + ' · 육아휴직 ' + lvManShort(p.lvTotal) +
-        ' · 연차 ' + lvManShort(p.annualPay) + '</div></div>' +
+        '<div class="lv-s">' + paySub + '</div></div>' +
       '<div class="lv-card"><div class="lv-k">총 휴무 기간</div>' +
         '<div class="lv-v">' + won(p.totalOff) + '<span>일</span></div>' +
-        '<div class="lv-s">약 ' + Math.round(p.totalOff / 30) + '개월 · 마지막 출근일부터 복직 전날까지</div></div>' +
+        '<div class="lv-s">약 ' + Math.round(p.totalOff / 30) + '개월 · 연차 ' + p.usedDays + '일 포함</div></div>' +
       '<div class="lv-card"><div class="lv-k">마지막 출근일</div>' +
         '<div class="lv-v lv-vd">' + lvDstr(p.lastWork) + '</div>' +
         '<div class="lv-s">' + subLast + '</div></div>' +
@@ -2526,18 +2799,26 @@
       '<span class="tl-a">→</span><span class="tl-e">최종 복직일 <b>' + lvDstr(p.ret) + '</b></span></div>' +
       '<div class="tl-bar" role="img" aria-label="' + escH(aria) + '">' + bar + '</div>' +
       '<div class="tl-leg">' + leg + '</div>' +
-      '<div class="tl-ft">총 <b>' + won(p.totalOff) + '일</b> 쉬는 기간 · 연차는 평일(월~금) 기준 ' + p.days + '일</div>';
+      '<div class="tl-ft">총 <b>' + won(p.totalOff) + '일</b> 쉬는 기간 · 연차는 평일(월~금) 기준 ' + p.usedDays + '일</div>';
   }
   function lvAnnualLabel(p){
-    if(p.days === 0) return "0일";
-    if(p.place === "pre") return p.days + "일 · 출산 전";
-    if(p.place === "post") return p.days + "일 · 복직 전";
-    return p.days + "일 · 출산 전 " + p.preN + " + 복직 전 " + p.postN;
+    if(p.usedDays === 0) return "0일";
+    var parts = [];
+    if(p.preN) parts.push("출산 전 " + p.preN);
+    if(p.postN) parts.push("복직 " + p.postN);
+    var s = p.usedDays + "일 · " + parts.join(" + ");
+    if(p.carryTake && p.postN) s += " (이월 " + p.carryTake + "일 포함)";
+    return s;
   }
   function lvBreakHtml(p){
     var compLabel = p.corp === "small"
       ? ("차액 보전(유급 " + LV_CAP.full[p.fetus] + "일)")
       : ("유급 " + LV_CAP.full[p.fetus] + "일");
+    var allow = "";
+    if(p.annualAllow){
+      allow = '<div class="lvb-r" data-bk="allow"><span class="bk-k"><b>미사용 연차수당</b> ' +
+        p.payDays + '일</span><span class="bk-v">' + won(p.annualAllow) + '원</span></div>';
+    }
     return '<div class="lvb-r" data-bk="mat"><span class="bk-k"><b>출산전후휴가</b> ' +
         LV_FETUS_NAME[p.fetus] + ' ' + p.matDays + '일</span>' +
         '<span class="bk-v">' + won(p.matTotal) + '원</span></div>' +
@@ -2548,6 +2829,7 @@
         '<span class="bk-v">' + won(p.lvTotal) + '원</span></div>' +
       '<div class="lvb-r" data-bk="annual"><span class="bk-k"><b>유급연차</b> ' +
         lvAnnualLabel(p) + '</span><span class="bk-v">' + won(p.annualPay) + '원</span></div>' +
+      allow +
       '<div class="lvb-t" data-bk="all"><span>합계</span><span>' + won(p.grand) + '원</span></div>';
   }
   function lvBirthHtml(p){
@@ -2556,27 +2838,71 @@
       "일이 들어가 법정 기준(출산 후 " + LV_CAP.postmin[p.fetus] + "일 이상)을 채웁니다. 육아휴직은 그다음 날 <b>" +
       lvDstr(p.lvStart) + "</b>부터 " + p.months + "개월입니다. (출산일이 예정일과 달라지면 휴가 끝나는 날도 함께 밀립니다)";
   }
+  /* 시나리오 3종 — build.py lv_scen_def()와 같은 문구 */
+  function lvScenDef(kind, handle){
+    if(kind === "post" && handle === "payout") return LV_SCEN_DEF.post_payout;
+    if(kind === "post" && handle === "carry") return LV_SCEN_DEF.post_carry;
+    return LV_SCEN_DEF[kind];
+  }
   function lvScenPlan(v, kind){
     var vv = {pay: v.pay, type: v.type, months: v.months, fetus: v.fetus, corp: v.corp,
-      pre: v.pre, days: v.days, place: kind, split: v.split};
-    if(kind === "split" && v.place === "split"){
-      vv.split = Math.max(0, Math.round(v.split));
-    }else{
-      vv.split = v.days > 0 ? Math.min(LV_SPLIT_DEFAULT, Math.round(v.days)) : 0;
+      pre: v.pre, basis: v.basis, hirem: v.hirem, hired: v.hired,
+      ent: v.ent, carry: v.carry, handle: v.handle, preuse: v.preuse, postuse: v.postuse};
+    if(kind === "max"){
+      vv.preuse = lvPrePool(v);
+      vv.postuse = 0;
+      var p1 = lvPlan(vv);
+      vv.postuse = p1.retPool;
+      return lvPlan(vv);
     }
+    if(kind === "pre"){
+      vv.preuse = lvPrePool(v);
+      vv.postuse = 0;
+      return lvPlan(vv);
+    }
+    vv.preuse = 0;
+    vv.postuse = 0;
     return lvPlan(vv);
+  }
+  function lvScenUse(sp){
+    if(sp.usedDays === 0) return "0일";
+    var parts = [];
+    if(sp.preN) parts.push("출산 전 " + sp.preN);
+    if(sp.postN) parts.push("복직 " + sp.postN);
+    return sp.usedDays + "일 (" + parts.join(" + ") + ")";
+  }
+  function lvScenNoteLabel(p){
+    if(p.handle === "payout") return "수당 정산";
+    if(p.handle === "carry") return "이월";
+    return "소멸 예정";
+  }
+  function lvScenNote(p){
+    if(p.handle === "payout") return p.payDays + "일";
+    if(p.handle === "carry") return p.moveDays + "일";
+    if(p.sameCycle) return p.afterRet + "일";
+    return p.expireDays + "일";
   }
   function lvScenHtml(v){
     var p = lvPlan(v);
-    return LV_SCEN_LIST.map(function(s){
-      var kind = s[0], sp = lvScenPlan(v, kind);
-      var cur = v.place === kind;
+    return LV_SCEN_KINDS.map(function(kind){
+      var sp = lvScenPlan(v, kind);
+      var d = lvScenDef(kind, v.handle), title = d[0], desc = d[1];
+      var cur = (p.preN === sp.preN && p.postN === sp.postN);
+      var head = escH(title);
+      if(kind === "max") head += '<span class="scn-bg">추천</span>';
+      var tail = "";
+      if(sp.postN === 0 && sp.retPool > 0){
+        tail = '<div><dt>복직 후 사용</dt><dd>' + sp.retPool + '일</dd></div>';
+      }
       return '<div class="' + (cur ? "scn on" : "scn") + '" data-scn="' + kind + '">' +
-        '<div class="scn-h">' + escH(s[1]) + '</div><p class="scn-p">' + escH(s[2]) + '</p>' +
+        '<div class="scn-h">' + head + '</div><p class="scn-p">' + escH(desc) + '</p>' +
         '<dl class="scn-d">' +
+        '<div><dt>사용 연차</dt><dd>' + escH(lvScenUse(sp)) + '</dd></div>' +
+        '<div><dt>' + escH(lvScenNoteLabel(sp)) + '</dt><dd>' + escH(lvScenNote(sp)) + '</dd></div>' +
         '<div><dt>마지막 출근</dt><dd>' + lvDstr(sp.lastWork) + '</dd></div>' +
         '<div><dt>최종 복직</dt><dd>' + lvDstr(sp.ret) + '</dd></div>' +
         '<div><dt>총 휴무</dt><dd>' + won(sp.totalOff) + '일</dd></div>' +
+        tail +
         '</dl>' +
         '<button type="button" class="scn-b" data-apply="' + kind + '" aria-pressed="' +
         (cur ? "true" : "false") + '">' + (cur ? "지금 적용 중" : "이 조합 적용") + '</button>' +
@@ -2624,8 +2950,8 @@
     el.textContent = "금액을 입력하면 바로 계산합니다";
     el.className = "lv-calc empty";
   }
-  /* 입력칸·토글 상태를 lv 값에 맞춘다. 지금 입력 중인 칸은 건드리지 않는다(커서·쉼표 보존). */
-  function lvSync(){
+  /* 입력칸·토글 상태를 lv 값과 계산 결과에 맞춘다. 지금 입력 중인 칸은 건드리지 않는다. */
+  function lvSync(p){
     function setVal(el, v){ if(el && document.activeElement !== el) el.value = v; }
     var payEl = document.getElementById("lvPay");
     var monEl = document.getElementById("lvMonths");
@@ -2638,13 +2964,26 @@
     setVal(pa, lv.pre);
     var pn = document.getElementById("lvPreNote");
     if(pn) pn.textContent = lvPreNote(lv);
-    setVal(document.getElementById("lvDays"), lv.days);
-    setVal(document.getElementById("lvSplit"), lv.split);
-    var sr = document.getElementById("lvSplitRow");
-    if(sr){
-      if(lv.place === "split") sr.removeAttribute("hidden");
-      else sr.setAttribute("hidden", "");
+    setVal(document.getElementById("lvEnt"), lv.ent);
+    setVal(document.getElementById("lvCarry"), lv.carry);
+    setVal(document.getElementById("lvHireM"), lv.hirem);
+    setVal(document.getElementById("lvHireD"), lv.hired);
+    var pu = document.getElementById("lvPreUse"), qu = document.getElementById("lvPostUse");
+    if(pu) pu.max = p.prePool;
+    if(qu) qu.max = p.retPool;
+    setVal(pu, p.preN);
+    setVal(qu, p.postN);
+    var an = document.getElementById("lvPreUseNote");
+    if(an) an.textContent = lvUseNote(p, "pre");
+    var bn = document.getElementById("lvPostUseNote");
+    if(bn) bn.textContent = lvUseNote(p, "post");
+    var hr = document.getElementById("lvHireRow");
+    if(hr){
+      if(lv.basis === "hire") hr.removeAttribute("hidden");
+      else hr.setAttribute("hidden", "");
     }
+    lv.preuse = p.preN;
+    lv.postuse = p.postN;
   }
   function renderLeave(){
     var box = document.getElementById("lvCards");
@@ -2659,6 +2998,16 @@
     document.getElementById("lvTimeline").innerHTML = lvTimelineHtml(p);
     document.getElementById("lvBreak").innerHTML = lvBreakHtml(p);
     document.getElementById("lvScen").innerHTML = lvScenHtml(lv);
+    var win = document.getElementById("lvWin");
+    if(win) win.innerHTML = lvWinHtml(p);
+    var warn = document.getElementById("lvWarn"), wh = lvWarnHtml(p);
+    if(warn){
+      warn.innerHTML = wh;
+      warn.className = "lv-warn" + lvWarnClass(p);
+      if(wh) warn.removeAttribute("hidden"); else warn.setAttribute("hidden", "");
+    }
+    var cyc = document.getElementById("lvCyc");
+    if(cyc) cyc.innerHTML = lvCycHtml(p);
     each("#lvType button[data-type]", function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-type") === lv.type ? "true" : "false");
     });
@@ -2671,10 +3020,13 @@
     each("#lvCorp button[data-corp]", function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-corp") === lv.corp ? "true" : "false");
     });
-    each("#lvPlace button[data-place]", function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-place") === lv.place ? "true" : "false");
+    each("#lvBasis button[data-basis]", function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-basis") === lv.basis ? "true" : "false");
     });
-    lvSync();
+    each("#lvHandle button[data-handle]", function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-handle") === lv.handle ? "true" : "false");
+    });
+    lvSync(p);
   }
 
   /* ---------- 내 정보(이름·출산예정일) ---------- */
@@ -3853,12 +4205,46 @@ null,
       if(pr) pr.value = lv.pre;
       commit();
     }
-    function setDays(v){
-      lv.days = Math.max(0, Math.min(LV_CAP.annualmax, Math.round(v)));
-      if(lv.split > lv.days) lv.split = lv.days;
-      var de = document.getElementById("lvDays");
-      if(de) de.value = lv.days;
+    function setEnt(v){
+      lv.ent = Math.max(1, Math.min(LV_CAP.entmax, Math.round(v)));
       commit();
+    }
+    function setCarry(v){
+      lv.carry = Math.max(0, Math.min(LV_CAP.carrymax, Math.round(v)));
+      commit();
+    }
+    function setPreUse(v){
+      lv.preuse = Math.max(0, Math.min(LV_CAP.usemax, Math.round(v)));
+      commit();
+    }
+    function setPostUse(v){
+      lv.postuse = Math.max(0, Math.min(LV_CAP.usemax, Math.round(v)));
+      commit();
+    }
+    function setHireM(v){
+      lv.hirem = Math.max(1, Math.min(12, Math.round(v)));
+      commit();
+    }
+    function setHireD(v){
+      lv.hired = Math.max(1, Math.min(31, Math.round(v)));
+      commit();
+    }
+    /* 숫자 입력 + −/+ 버튼을 한 값에 묶는다. 입력 중에는 커서를 건드리지 않고,
+       포커스를 잃을 때·버튼을 누를 때 lvSync가 계산된 값으로 맞춘다. */
+    function step(inId, minusId, plusId, get, set){
+      var el = document.getElementById(inId);
+      if(el){
+        el.addEventListener("input", function(){
+          var v = parseInt(el.value, 10);
+          if(isNaN(v)) return;
+          set(v);
+        });
+        el.addEventListener("blur", function(){ el.value = get(); });
+      }
+      var mi = minusId ? document.getElementById(minusId) : null;
+      var pl = plusId ? document.getElementById(plusId) : null;
+      if(mi) mi.addEventListener("click", function(){ set(get() - 1); });
+      if(pl) pl.addEventListener("click", function(){ set(get() + 1); });
     }
 
     if(payEl){
@@ -3894,17 +4280,7 @@ null,
         commit(); say("");
       });
     });
-    if(monEl){
-      monEl.addEventListener("input", function(){
-        var v = parseInt(monEl.value, 10);
-        if(isNaN(v)) return;
-        setMonths(v);
-      });
-      monEl.addEventListener("blur", function(){ monEl.value = lv.months; });
-    }
-    var mi = document.getElementById("lvMinus"), pl = document.getElementById("lvPlus");
-    if(mi) mi.addEventListener("click", function(){ setMonths(lv.months - 1); });
-    if(pl) pl.addEventListener("click", function(){ setMonths(lv.months + 1); });
+    step("lvMonths", "lvMinus", "lvPlus", function(){ return lv.months; }, setMonths);
 
     /* 태아 수 — 출산전후휴가 90일 / 120일 */
     each("#lvFetus button[data-fetus]", function(b){
@@ -3927,56 +4303,39 @@ null,
       });
     });
     /* 출산 전 휴가 일수 — 슬라이더와 숫자 입력이 같은 값 */
-    var preEl = document.getElementById("lvPre");
+    step("lvPre", "lvPreMinus", "lvPrePlus", function(){ return lv.pre; }, setPre);
     var preRg = document.getElementById("lvPreRange");
-    if(preEl){
-      preEl.addEventListener("input", function(){
-        var v = parseInt(preEl.value, 10);
-        if(isNaN(v)) return;
-        setPre(v);
-      });
-      preEl.addEventListener("blur", function(){ preEl.value = lv.pre; });
-    }
     if(preRg){
-      preRg.addEventListener("input", function(){ setPre(parseInt(preRg.value, 10) || 0); });
-    }
-    var prm = document.getElementById("lvPreMinus"), prp = document.getElementById("lvPrePlus");
-    if(prm) prm.addEventListener("click", function(){ setPre(lv.pre - 1); });
-    if(prp) prp.addEventListener("click", function(){ setPre(lv.pre + 1); });
-
-    /* 보유 연차 */
-    var dayEl = document.getElementById("lvDays");
-    if(dayEl){
-      dayEl.addEventListener("input", function(){
-        var v = parseInt(dayEl.value, 10);
-        if(isNaN(v)) return;
-        setDays(v);
+      preRg.addEventListener("input", function(){
+        setPre(parseInt(preRg.value, 10) || 0);
       });
-      dayEl.addEventListener("blur", function(){ dayEl.value = lv.days; });
     }
-    var dmm = document.getElementById("lvDaysMinus"), dpp = document.getElementById("lvDaysPlus");
-    if(dmm) dmm.addEventListener("click", function(){ setDays(lv.days - 1); });
-    if(dpp) dpp.addEventListener("click", function(){ setDays(lv.days + 1); });
 
-    /* 연차 배치 */
-    each("#lvPlace button[data-place]", function(b){
+    /* 연차 발생 기준 — 회계연도(매년 1/1) / 입사일 기준 */
+    each("#lvBasis button[data-basis]", function(b){
       b.addEventListener("click", function(){
-        var p = b.getAttribute("data-place");
-        if(p !== "pre" && p !== "post" && p !== "split") return;
-        lv.place = p;
+        var k = b.getAttribute("data-basis");
+        if(k !== "fiscal" && k !== "hire") return;
+        lv.basis = k;
         commit(); say("");
       });
     });
-    var splitEl = document.getElementById("lvSplit");
-    if(splitEl){
-      splitEl.addEventListener("input", function(){
-        var v = parseInt(splitEl.value, 10);
-        if(isNaN(v)) return;
-        lv.split = Math.max(0, Math.min(lv.days, Math.round(v)));
-        commit();
+    step("lvHireM", null, null, function(){ return lv.hirem; }, setHireM);
+    step("lvHireD", null, null, function(){ return lv.hired; }, setHireD);
+    /* 연 1회 발생 일수 · 이월분 · 미사용 처리 */
+    step("lvEnt", "lvEntMinus", "lvEntPlus", function(){ return lv.ent; }, setEnt);
+    step("lvCarry", "lvCarryMinus", "lvCarryPlus", function(){ return lv.carry; }, setCarry);
+    each("#lvHandle button[data-handle]", function(b){
+      b.addEventListener("click", function(){
+        var k = b.getAttribute("data-handle");
+        if(k !== "expire" && k !== "payout" && k !== "carry") return;
+        lv.handle = k;
+        commit(); say("");
       });
-      splitEl.addEventListener("blur", function(){ splitEl.value = lv.split; });
-    }
+    });
+    /* 연차 배치 — 출산 전 / 복직 시 일수(주기 보유량이 상한) */
+    step("lvPreUse", "lvPreUseMinus", "lvPreUsePlus", function(){ return lv.preuse; }, setPreUse);
+    step("lvPostUse", "lvPostUseMinus", "lvPostUsePlus", function(){ return lv.postuse; }, setPostUse);
 
     /* 최적 조합 추천 카드 → 바로 적용 */
     var scenBox = document.getElementById("lvScen");
@@ -3986,12 +4345,13 @@ null,
         while(t && t !== scenBox && !(t.getAttribute && t.getAttribute("data-apply"))) t = t.parentNode;
         if(!t || t === scenBox || !t.getAttribute) return;
         var k = t.getAttribute("data-apply");
-        if(k !== "pre" && k !== "post" && k !== "split") return;
-        lv.place = k;
-        lv.split = lv.days > 0 ? Math.min(LV_SPLIT_DEFAULT, lv.days) : 0;
+        if(k !== "max" && k !== "pre" && k !== "post") return;
+        var sp = lvScenPlan(lv, k);
+        lv.preuse = sp.preN;
+        lv.postuse = sp.postN;
         commit();
-        say(k === "pre" ? "출산 전 집중형으로 적용했어요"
-          : k === "post" ? "복직 직전 활용형으로 적용했어요" : "균형 분산형으로 적용했어요");
+        say(k === "max" ? "① 소멸 없는 최대 휴식형으로 적용했어요"
+          : k === "pre" ? "② 출산 전 집중 휴식형으로 적용했어요" : "③ 복직 후 적응형으로 적용했어요");
       });
     }
 
@@ -3999,7 +4359,9 @@ null,
     if(rs) rs.addEventListener("click", function(){
       lv.pay = LEAVE_DEFAULT.pay; lv.type = LEAVE_DEFAULT.type; lv.months = LEAVE_DEFAULT.months;
       lv.fetus = LEAVE_DEFAULT.fetus; lv.corp = LEAVE_DEFAULT.corp; lv.pre = LEAVE_DEFAULT.pre;
-      lv.days = LEAVE_DEFAULT.days; lv.place = LEAVE_DEFAULT.place; lv.split = LEAVE_DEFAULT.split;
+      lv.basis = LEAVE_DEFAULT.basis; lv.hirem = LEAVE_DEFAULT.hirem; lv.hired = LEAVE_DEFAULT.hired;
+      lv.ent = LEAVE_DEFAULT.ent; lv.carry = LEAVE_DEFAULT.carry; lv.handle = LEAVE_DEFAULT.handle;
+      lv.preuse = LEAVE_DEFAULT.preuse; lv.postuse = LEAVE_DEFAULT.postuse;
       commit(); say("기본값으로 되돌렸어요");
     });
 
