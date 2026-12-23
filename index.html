@@ -474,6 +474,11 @@
   .lv-range::-moz-range-track{height:6px;border-radius:3px;background:#f2ded2}
   .lv-range::-moz-range-thumb{width:16px;height:16px;border:2px solid #fff;border-radius:50%;background:#ec7f5f}
   .lv-pre{display:flex;flex-direction:column;gap:4px}
+  .lv-date-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lv-date-lab{font-size:11.5px;font-weight:800;color:var(--ink2);flex:0 0 auto}
+  .lv-date{flex:1 1 150px;min-width:0;-webkit-appearance:none;appearance:none;text-align:left}
+  .lv-date::-webkit-date-and-time-value{text-align:left}
+  .lv-start-note.warn{color:#b04f34;font-weight:700}
   .lv-split{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink3);margin-top:4px}
   .lv-split input{width:72px;text-align:center}
   .lv-split[hidden]{display:none}
@@ -1063,6 +1068,15 @@
           <span class="lv-lab" id="lvCorpLab">기업 규모</span>
           <div class="lv-seg" id="lvCorp" role="group" aria-labelledby="lvCorpLab"><button type="button" data-corp="small" aria-pressed="true">우선지원대상기업</button><button type="button" data-corp="large" aria-pressed="false">대규모기업</button></div>
           <div class="set-note" style="margin-top:0">우선지원대상기업은 휴가 전 기간을 고용보험에서, 대규모기업은 60일(다태아 75일)을 넘는 기간만 고용보험에서 지급합니다.</div>
+        </div>
+        <div class="lv-f">
+          <span class="lv-lab" id="lvStartModeLab">휴직 시작예정일</span>
+          <div class="lv-seg" id="lvStartMode" role="group" aria-labelledby="lvStartModeLab"><button type="button" data-smode="mat" aria-pressed="true">출산전후휴가 시작</button><button type="button" data-smode="lv" aria-pressed="false">육아휴직 시작</button></div>
+          <div class="lv-date-row">
+            <label class="lv-date-lab" id="lvStartDateLab" for="lvStartDate">출산전후휴가 시작일</label>
+            <input class="lv-in lv-date" id="lvStartDate" type="date" value="2027-02-21" aria-label="출산전후휴가 시작일" aria-describedby="lvStartNote">
+          </div>
+          <div class="set-note lv-start-note" id="lvStartNote" aria-live="polite">출산예정일(2027-03-07) 기준 14일 전인 2027-02-21부터 출산전후휴가 90일이 시작됩니다 — 날짜를 바꾸면 출산 전 휴가 일수도 함께 바뀝니다.</div>
         </div>
         <div class="lv-f">
           <label class="lv-lab" for="lvPre">출산 전 휴가 일수</label>
@@ -2373,7 +2387,7 @@
 
   /* 육아휴직·출산전후휴가 계산기 기본값·법령 상수
      (근로기준법 제74조·제60조, 고용보험법 제76조·시행령 제95조·제101조, 2026년 상한액 고시) */
-  var LEAVE_DEFAULT = {"pay": 3500000, "type": "normal", "months": 12, "fetus": "single", "corp": "small", "pre": 14, "basis": "fiscal", "hirem": 3, "hired": 1, "ent": 15, "carry": 0, "handle": "expire", "preuse": 15, "postuse": 15};
+  var LEAVE_DEFAULT = {"pay": 3500000, "type": "normal", "months": 12, "fetus": "single", "corp": "small", "pre": 14, "basis": "fiscal", "hirem": 3, "hired": 1, "ent": 15, "carry": 0, "handle": "expire", "preuse": 15, "postuse": 15, "startMode": "mat", "customLvStart": null};
   var LV_TYPES = [["normal", "일반 육아휴직"], ["both", "6+6 부모육아휴직제"], ["single", "한부모 근로자"]];
   var LV_TYPE_NAME = {};
   LV_TYPES.forEach(function(x){ LV_TYPE_NAME[x[0]] = x[1]; });
@@ -2385,6 +2399,7 @@
   var LV_SCEN_DEF = {"max": ["① 소멸 없는 최대 휴식형", "출산 전 주기 연차는 출산 전에, 휴직 중 발생한 연차는 복직 직전에 모두 붙입니다. 버리는 연차 0일로 총 휴무가 가장 깁니다."], "pre": ["② 출산 전 집중 휴식형", "출산 전 주기 연차를 모두 출산 전에 붙여 막달 출근일을 가장 앞당깁니다. 복직 시 연차는 붙이지 않습니다."], "post": ["③ 복직 후 적응형", "출산 전 연차를 쓰지 않아 소멸 위험이 있습니다. 복직 연차는 복직 후에 나눠 씁니다. 수당 정산·이월 규정이 있을 때 유리합니다."], "post_payout": ["③ 수당 보존형", "출산 전 연차를 수당으로 정산받고, 복직 연차는 복직 후에 나눠 씁니다. 쉬는 날은 가장 적지만 연차를 잃지 않습니다."], "post_carry": ["③ 이월 · 복직 적응형", "출산 전 연차를 다음 주기로 넘기고, 복직 연차는 복직 후에 나눠 씁니다. 연차를 잃지 않으면서 복직일을 늦추지 않습니다."]};
   var LV_SCEN_KINDS = ["max", "pre", "post"];
   var LV_CAP = {"mat": 2200000, "minwage": 2156880, "days": {"single": 90, "multi": 120}, "postmin": {"single": 45, "multi": 60}, "premax": {"single": 44, "multi": 59}, "full": {"single": 60, "multi": 75}, "entmax": 25, "carrymax": 25, "usemax": 60};
+  var LV_START_LABEL = {"mat": "출산전후휴가 시작일", "lv": "육아휴직 시작일"};
   var LV_FETUS_NAME = {single:"단태아", multi:"다태아"};
   var LV_BOTH_CAPS = [2500000, 2500000, 3000000, 3500000, 4000000, 4500000];
   var LV_FLOOR = 700000;
@@ -2394,8 +2409,11 @@
     fetus: LEAVE_DEFAULT.fetus, corp: LEAVE_DEFAULT.corp, pre: LEAVE_DEFAULT.pre,
     basis: LEAVE_DEFAULT.basis, hirem: LEAVE_DEFAULT.hirem, hired: LEAVE_DEFAULT.hired,
     ent: LEAVE_DEFAULT.ent, carry: LEAVE_DEFAULT.carry, handle: LEAVE_DEFAULT.handle,
-    preuse: LEAVE_DEFAULT.preuse, postuse: LEAVE_DEFAULT.postuse
+    preuse: LEAVE_DEFAULT.preuse, postuse: LEAVE_DEFAULT.postuse,
+    startMode: LEAVE_DEFAULT.startMode || "mat", customLvStart: LEAVE_DEFAULT.customLvStart || null
   };
+  /* 휴직 시작예정일 입력 직후 보여주는 안내(보정 이유). 다음 입력·새로고침에 사라지는 임시 문구 */
+  var lvStartFlash = null;
 
   /* ---------- state ---------- */
   /* state.ow = 기본 보유 품목을 이 브라우저에 병합한 버전 (0=안 함, 1=2026-12-19 5개, 2=2026-12-23 위생 세트 추가,
@@ -2441,6 +2459,8 @@
             if(L.handle === "expire" || L.handle === "payout" || L.handle === "carry") lv.handle = L.handle;
             if(typeof L.preuse === "number") lv.preuse = Math.max(0, Math.min(LV_CAP.usemax, Math.round(L.preuse)));
             if(typeof L.postuse === "number") lv.postuse = Math.max(0, Math.min(LV_CAP.usemax, Math.round(L.postuse)));
+            if(L.startMode === "lv" || L.startMode === "mat") lv.startMode = L.startMode;
+            lv.customLvStart = (lv.startMode === "lv" && lvValidDate(L.customLvStart)) ? L.customLvStart : null;
             /* 예전 저장값(lv.days·lv.place)만 있으면 같은 일수를 출산 전/복직으로 옮긴다 */
             if(typeof L.preuse !== "number" && typeof L.days === "number"){
               var oldDays = Math.max(0, Math.min(LV_CAP.usemax, Math.round(L.days)));
@@ -2581,6 +2601,12 @@
 
   /* ---------- 연차 발생 주기 (근로기준법 제60조 — 연 1회 발생, 발생일부터 1년 유효) ---------- */
   function lvIso(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  /* 'YYYY-MM-DD' 문자열이 실제 있는 날짜인지 — build.py lv_parse_iso()와 같은 규칙 */
+  function lvValidDate(s){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ""))) return false;
+    var d = dparse(s);
+    return !isNaN(d.getTime()) && isoD(d) === s;
+  }
   function lvAccrDate(y, m, d){
     var last = new Date(y, m, 0).getDate();
     return new Date(y, m - 1, Math.min(d, last));
@@ -2618,7 +2644,13 @@
     var pre = Math.max(0, Math.min(LV_CAP.premax[fetus], Math.round(v.pre)));
     var matStart = new Date(EDD_MS - pre*DAY);
     var matEnd = new Date(matStart.getTime() + (total-1)*DAY);
-    var lvStart = new Date(matEnd.getTime() + DAY);
+    var minLvStart = new Date(matEnd.getTime() + DAY);
+    /* 휴직 시작예정일 — mat: 출산 전 휴가 일수로 시작일이 정해지고, lv: 사용자가 고른 날짜(없으면 matEnd+1).
+       출산전후휴가와 겹치는 날짜(<= matEnd)는 겹칠 수 없어 다음 날부터로 계산한다. */
+    var startMode = v.startMode === "lv" ? "lv" : "mat";
+    var customLvStart = (startMode === "lv" && lvValidDate(v.customLvStart)) ? dparse(v.customLvStart) : null;
+    var lvStart = new Date(minLvStart.getTime());
+    if(customLvStart && customLvStart.getTime() >= minLvStart.getTime()) lvStart = customLvStart;
     var months = Math.max(1, Math.min(LV_MAX, Math.round(v.months)));
     var lvEnd = new Date(lvAddMonths(lvStart, months).getTime() - DAY);
     var baseReturn = lvAddMonths(lvStart, months);
@@ -2705,6 +2737,7 @@
 
     return {
       pay: v.pay, type: v.type, months: months, fetus: fetus, corp: v.corp, pre: pre,
+      edd: EDD, startMode: startMode, customLvStart: customLvStart, minLvStart: minLvStart,
       basis: basis, hirem: hm, hired: hd, ent: ent, carry: carry, handle: handle,
       preCycle: preCycle, nextAcc: nextAcc, accs: accs, sameCycle: sameCycle,
       prePool: prePool, retPool: retPool, newDays: newDays, carriedPool: carriedPool,
@@ -2727,6 +2760,33 @@
     var pre = Math.max(0, Math.min(LV_CAP.premax[fetus], Math.round(v.pre)));
     return "출산 후 " + LV_CAP.postmin[fetus] + "일 이상 남도록 최대 " + LV_CAP.premax[fetus] +
       "일 · 지금은 출산 후 " + (total - pre) + "일";
+  }
+  /* 휴직 시작예정일 입력칸 아래 안내 — build.py lv_start_note()와 같은 문구 */
+  function lvStartNote(p){
+    if(p.startMode === "lv"){
+      if(p.customLvStart && p.customLvStart.getTime() < p.minLvStart.getTime()){
+        return "⚠️ 선택한 " + isoD(p.customLvStart) + " 날짜는 출산전후휴가(" + isoD(p.matStart) + " ~ " +
+          isoD(p.matEnd) + ")와 겹칩니다 — 겹칠 수 없어 출산전후휴가 다음 날인 " + isoD(p.minLvStart) + "부터로 계산합니다.";
+      }
+      var gap = Math.round((p.lvStart.getTime() - p.minLvStart.getTime()) / DAY);
+      if(gap > 0){
+        return "출산전후휴가 종료(" + isoD(p.matEnd) + ") 후 " + gap + "일 공백이 있습니다 — " +
+          isoD(p.lvStart) + "부터 육아휴직 " + p.months + "개월입니다.";
+      }
+      return "출산전후휴가 다음 날(" + isoD(p.lvStart) + ")부터 육아휴직 " + p.months +
+        "개월입니다 — 날짜를 바꾸면 그 날부터 계산합니다.";
+    }
+    return "출산예정일(" + isoD(p.edd) + ") 기준 " + p.pre + "일 전인 " + isoD(p.matStart) +
+      "부터 출산전후휴가 " + p.matDays + "일이 시작됩니다 — 날짜를 바꾸면 출산 전 휴가 일수도 함께 바뀝니다.";
+  }
+  /* 휴직 시작 안내를 경고 색으로 — build.py lv_start_warn()과 같은 규칙 */
+  function lvStartWarn(p){
+    return !!(p.startMode === "lv" && p.customLvStart && p.customLvStart.getTime() < p.minLvStart.getTime());
+  }
+  /* 날짜 입력칸에 보여줄 값 — mat: 출산전후휴가 시작일 / lv: 직접 고른 날(없으면 matEnd+1) */
+  function lvStartDateStr(v, p){
+    if(v.startMode === "lv") return (lvValidDate(v.customLvStart) ? v.customLvStart : isoD(p.minLvStart));
+    return isoD(p.matStart);
   }
   /* 연차 사용 칸 아래 안내 — build.py lv_use_note()와 같은 문구 */
   function lvUseNote(p, which){
@@ -2930,10 +2990,14 @@
       '<div class="lvb-t" data-bk="all"><span>합계</span><span>' + won(p.grand) + '원</span></div>';
   }
   function lvBirthHtml(p){
+    var gap = Math.round((p.lvStart.getTime() - (p.matEnd.getTime() + DAY)) / DAY);
+    var tail = gap > 0
+      ? ("출산전후휴가 종료 후 " + gap + "일 뒤인 <b>" + lvDstr(p.lvStart) + "</b>부터 육아휴직 " + p.months + "개월입니다.")
+      : ("육아휴직은 그다음 날 <b>" + lvDstr(p.lvStart) + "</b>부터 " + p.months + "개월입니다.");
     return "<b>출산전후휴가 " + p.matDays + "일(" + LV_FETUS_NAME[p.fetus] + ")</b>은 <b>" +
       lvDstr(p.matStart) + " ~ " + lvDstr(p.matEnd) + "</b>이고, 출산일 이후 " + (p.matDays - p.pre) +
-      "일이 들어가 법정 기준(출산 후 " + LV_CAP.postmin[p.fetus] + "일 이상)을 채웁니다. 육아휴직은 그다음 날 <b>" +
-      lvDstr(p.lvStart) + "</b>부터 " + p.months + "개월입니다. (출산일이 예정일과 달라지면 휴가 끝나는 날도 함께 밀립니다)";
+      "일이 들어가 법정 기준(출산 후 " + LV_CAP.postmin[p.fetus] + "일 이상)을 채웁니다. " + tail + " " +
+      "(출산일이 예정일과 달라지면 휴가 끝나는 날도 함께 밀립니다)";
   }
   /* 시나리오 3종 — build.py lv_scen_def()와 같은 문구 */
   function lvScenDef(kind, handle){
@@ -2944,7 +3008,8 @@
   function lvScenPlan(v, kind){
     var vv = {pay: v.pay, type: v.type, months: v.months, fetus: v.fetus, corp: v.corp,
       pre: v.pre, basis: v.basis, hirem: v.hirem, hired: v.hired,
-      ent: v.ent, carry: v.carry, handle: v.handle, preuse: v.preuse, postuse: v.postuse};
+      ent: v.ent, carry: v.carry, handle: v.handle, preuse: v.preuse, postuse: v.postuse,
+      startMode: v.startMode, customLvStart: v.customLvStart};
     if(kind === "max"){
       vv.preuse = lvPrePool(v);
       vv.postuse = 0;
@@ -3061,6 +3126,23 @@
     setVal(pa, lv.pre);
     var pn = document.getElementById("lvPreNote");
     if(pn) pn.textContent = lvPreNote(lv);
+    /* 휴직 시작예정일 — 모드 토글·날짜 칸·안내 문구를 lv·p에 맞춘다.
+       날짜 칸은 직접 입력하는 칸이 아니라서 포커스 여부와 관계없이 항상 현재 계산에 맞춘다(슬라이더 즉시 동기화). */
+    var sdate = document.getElementById("lvStartDate");
+    if(sdate) sdate.value = lvStartDateStr(lv, p);
+    var slabel = lv.startMode === "lv" ? LV_START_LABEL.lv : LV_START_LABEL.mat;
+    var slab = document.getElementById("lvStartDateLab");
+    if(slab) slab.textContent = slabel;
+    if(sdate) sdate.setAttribute("aria-label", slabel);
+    each("#lvStartMode button[data-smode]", function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-smode") === lv.startMode ? "true" : "false");
+    });
+    var sn = document.getElementById("lvStartNote");
+    if(sn){
+      sn.textContent = lvStartFlash ? lvStartFlash.text : lvStartNote(p);
+      var swarn = lvStartFlash ? lvStartFlash.warn : lvStartWarn(p);
+      sn.className = "set-note lv-start-note" + (swarn ? " warn" : "");
+    }
     setVal(document.getElementById("lvEnt"), lv.ent);
     setVal(document.getElementById("lvCarry"), lv.carry);
     setVal(document.getElementById("lvHireM"), lv.hirem);
@@ -3269,6 +3351,7 @@
 
   /* 출산예정일을 바꾸면 계산기 시작일도 따라간다(자동 모드일 때만) */
   function lvFollowEdd(){
+    lvStartFlash = null;
     saveState();
     renderLeave();
   }
@@ -4550,7 +4633,7 @@ null,
     var monEl = document.getElementById("lvMonths");
     var msg = document.getElementById("lvMsg");
     function say(t){ if(msg) msg.textContent = t || ""; }
-    function commit(){ saveState(); renderLeave(); }
+    function commit(flash){ lvStartFlash = flash || null; saveState(); renderLeave(); }
     function setMonths(v){
       lv.months = Math.min(LV_MAX, Math.max(1, Math.round(v)));
       if(monEl) monEl.value = lv.months;
@@ -4669,6 +4752,54 @@ null,
       });
     }
 
+    /* 휴직 시작예정일 — 모드 전환(출산전후휴가 시작 ↔ 육아휴직 시작) */
+    each("#lvStartMode button[data-smode]", function(b){
+      b.addEventListener("click", function(){
+        var m = b.getAttribute("data-smode");
+        if(m !== "mat" && m !== "lv") return;
+        if(lv.startMode === m) return;
+        lv.startMode = m;
+        lv.customLvStart = null;
+        commit();
+        say(m === "lv" ? "육아휴직 시작일 기준으로 계산했어요" : "출산전후휴가 시작일 기준으로 계산했어요");
+      });
+    });
+    /* 휴직 시작예정일 — 날짜 입력 */
+    var startEl = document.getElementById("lvStartDate");
+    if(startEl){
+      startEl.addEventListener("change", function(){
+        var raw = startEl.value;
+        if(!lvValidDate(raw)) return;
+        var d = dparse(raw), flash = null;
+        if(lv.startMode === "mat"){
+          var diff = Math.round((EDD_MS - d.getTime()) / DAY);
+          var premax = LV_CAP.premax[lv.fetus];
+          var pre = Math.max(0, Math.min(premax, diff));
+          if(diff > premax){
+            flash = {warn: true, text: "⚠️ 선택한 " + raw + " 날짜는 출산 전 휴가가 최대 " + premax + "일(" +
+              LV_FETUS_NAME[lv.fetus] + ")을 넘어 " + isoD(new Date(EDD_MS - premax*DAY)) + "로 맞췄습니다 — 출산 후 " +
+              LV_CAP.postmin[lv.fetus] + "일을 남기기 위한 법정 상한입니다."};
+          }else if(diff < 0){
+            flash = {warn: true, text: "⚠️ 선택한 " + raw + " 날짜는 출산예정일(" + isoD(EDD) +
+              ")보다 뒤라 출산 전 휴가 0일로 맞췄습니다 — " + isoD(EDD) + "부터 시작합니다."};
+          }
+          lv.pre = pre;
+          var pa = document.getElementById("lvPre"), pr2 = document.getElementById("lvPreRange");
+          if(pa) pa.value = pre;
+          if(pr2) pr2.value = pre;
+          startEl.value = isoD(new Date(EDD_MS - pre*DAY));
+          commit(flash);
+        }else{
+          lv.customLvStart = raw;
+          startEl.value = raw;
+          commit();
+        }
+      });
+      startEl.addEventListener("blur", function(){
+        startEl.value = lvStartDateStr(lv, lvPlan(lv));
+      });
+    }
+
     /* 연차 발생 기준 — 회계연도(매년 1/1) / 입사일 기준 */
     each("#lvBasis button[data-basis]", function(b){
       b.addEventListener("click", function(){
@@ -4720,6 +4851,7 @@ null,
       lv.basis = LEAVE_DEFAULT.basis; lv.hirem = LEAVE_DEFAULT.hirem; lv.hired = LEAVE_DEFAULT.hired;
       lv.ent = LEAVE_DEFAULT.ent; lv.carry = LEAVE_DEFAULT.carry; lv.handle = LEAVE_DEFAULT.handle;
       lv.preuse = LEAVE_DEFAULT.preuse; lv.postuse = LEAVE_DEFAULT.postuse;
+      lv.startMode = LEAVE_DEFAULT.startMode || "mat"; lv.customLvStart = LEAVE_DEFAULT.customLvStart || null;
       commit(); say("기본값으로 되돌렸어요");
     });
 
